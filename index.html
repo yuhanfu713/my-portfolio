@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carina Fu — Professional Portfolio</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --navy: #0d3b6e;
+      --navy-light: #1a5296;
+      --cream: #f5ede8;
+      --cream-dark: #ede0d8;
+      --tan: #c9a98a;
+      --tan-dark: #a07d5e;
+      --white: #ffffff;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-600: #4b5563;
+      --gray-800: #1f2937;
+      --green: #2e7d32;
+      --green-light: #4caf50;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.14);
+      --radius: 12px;
+      --radius-lg: 20px;
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--gray-800);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(13, 59, 110, 0.97);
+      backdrop-filter: blur(12px);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--white);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .nav-brand span { color: var(--tan); }
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+      letter-spacing: 0.03em;
+    }
+    .nav-links a:hover {
+      color: var(--white);
+      background: rgba(255,255,255,0.12);
+    }
+    .nav-cta {
+      background: var(--tan) !important;
+      color: var(--navy) !important;
+      font-weight: 700 !important;
+    }
+    .nav-cta:hover { background: #d4b896 !important; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, #1a5296 50%, #0a2d55 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 2rem 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201,169,138,0.2);
+      border: 1px solid rgba(201,169,138,0.4);
+      color: var(--tan);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span { color: var(--tan); }
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 550px;
+      margin: 0 auto 2.5rem;
+      font-weight: 400;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--tan);
+      display: block;
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.25rem;
+    }
+    .hero-divider {
+      width: 1px;
+      height: 50px;
+      background: rgba(255,255,255,0.2);
+      align-self: center;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--tan);
+      color: var(--navy);
+    }
+    .btn-primary:hover { background: #d4b896; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,169,138,0.4); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      animation: bounce 2s infinite;
+    }
+    .scroll-indicator svg { width: 20px; height: 20px; }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 80px 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 3rem; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--tan-dark);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--navy);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .section-desc {
+      color: var(--gray-600);
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+    .divider {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--tan), var(--navy));
+      border-radius: 2px;
+      margin: 1rem auto 0;
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    .about-text p {
+      color: var(--gray-600);
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .skill-tag {
+      background: var(--cream);
+      border: 1px solid var(--cream-dark);
+      color: var(--navy);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-align: center;
+    }
+    .about-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .stat-card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      border: 1px solid var(--cream-dark);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .stat-card:first-child { grid-column: 1 / -1; background: var(--navy); }
+    .stat-card:first-child .stat-number { color: var(--tan); }
+    .stat-card:first-child .stat-label { color: rgba(255,255,255,0.7); }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1;
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.4rem;
+    }
+    .stat-change {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--green-light);
+      margin-top: 0.25rem;
+    }
+
+    /* ===== LINKEDIN INSIGHTS ===== */
+    #insights { background: var(--cream); }
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .insight-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .insight-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .insight-card.blue::before { background: linear-gradient(90deg, var(--navy), var(--navy-light)); }
+    .insight-card.tan::before { background: linear-gradient(90deg, var(--tan-dark), var(--tan)); }
+    .insight-card.green::before { background: linear-gradient(90deg, var(--green), var(--green-light)); }
+    .insight-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .insight-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+    }
+    .insight-icon.blue { background: rgba(13,59,110,0.1); }
+    .insight-icon.tan { background: rgba(201,169,138,0.2); }
+    .insight-icon.green { background: rgba(76,175,80,0.1); }
+    .insight-value {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1;
+      display: block;
+    }
+    .insight-label {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      margin-top: 0.25rem;
+    }
+    .insight-change {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--green);
+      background: rgba(76,175,80,0.1);
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+      margin-top: 0.75rem;
+    }
+    .chart-container {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+      margin-bottom: 2rem;
+    }
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .chart-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .chart-subtitle {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+      margin-top: 0.2rem;
+    }
+    .chart-legend {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--gray-600);
+    }
+    .legend-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+    }
+    .chart-wrap { position: relative; height: 280px; }
+    .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+    /* ===== PORTFOLIO SECTION ===== */
+    #portfolio { background: var(--white); }
+    .filter-bar {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .filter-btn {
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      border: 2px solid var(--gray-200);
+      background: transparent;
+      color: var(--gray-600);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .portfolio-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .portfolio-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .portfolio-card.hidden { display: none; }
+    .card-image {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      background: var(--cream);
+    }
+    .card-body { padding: 1.25rem; }
+    .card-category {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--tan-dark);
+      margin-bottom: 0.4rem;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+      line-height: 1.5;
+    }
+    .card-tags {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+    .card-tag {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      background: var(--cream);
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0,0,0,0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -2.5rem;
+      right: 0;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+    .lightbox img {
+      width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: var(--radius);
+    }
+    .lightbox-caption {
+      color: rgba(255,255,255,0.8);
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+    .lightbox-nav {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .lightbox-nav button {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: var(--white);
+      padding: 0.5rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .lightbox-nav button:hover { background: rgba(255,255,255,0.25); }
+
+    /* ===== IMPACT SECTION ===== */
+    #impact { background: var(--navy); }
+    #impact .section-title { color: var(--white); }
+    #impact .section-tag { color: var(--tan); }
+    #impact .section-desc { color: rgba(255,255,255,0.7); }
+    #impact .divider { background: linear-gradient(90deg, var(--tan), rgba(255,255,255,0.3)); }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .impact-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .impact-card:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-4px);
+    }
+    .impact-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .impact-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--tan);
+      display: block;
+      line-height: 1;
+    }
+    .impact-label {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 0.5rem;
+      line-height: 1.4;
+    }
+
+    /* ===== TIMELINE ===== */
+    #timeline { background: var(--cream); }
+    .timeline {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--navy), var(--tan));
+    }
+    .timeline-item {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .timeline-dot {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 3px solid var(--tan);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      z-index: 1;
+    }
+    .timeline-content {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+      flex: 1;
+    }
+    .timeline-date {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--tan-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.25rem;
+    }
+    .timeline-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+    .timeline-desc {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+      line-height: 1.5;
+    }
+
+    /* ===== CONTACT ===== */
+    #contact { background: var(--white); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    .contact-info p {
+      color: var(--gray-600);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--cream);
+      border-radius: var(--radius);
+      border: 1px solid var(--cream-dark);
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .contact-item:hover { background: var(--cream-dark); transform: translateX(4px); }
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      background: var(--navy);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .pdf-preview {
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      border: 1px solid var(--cream-dark);
+      text-align: center;
+    }
+    .pdf-preview img {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.5rem;
+    }
+    .pdf-preview p {
+      color: var(--gray-600);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--gray-800);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+    }
+    footer strong { color: var(--tan); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav { padding: 0 1rem; }
+      .nav-links { display: none; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .insights-grid { grid-template-columns: 1fr; }
+      .chart-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1rem; }
+      .hero-divider { display: none; }
+      section { padding: 60px 1rem; }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-brand">Carina <span>Fu</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#insights">LinkedIn Insights</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">Communications &amp; Marketing Professional</div>
+    <h1>Carina <span>Fu</span></h1>
+    <p class="hero-subtitle">
+      Social Media Manager &amp; Graphic Designer at Burnaby Neighbourhood House — 
+      creating community-driven content that connects, engages, and inspires.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-number">1,357</span>
+        <div class="hero-stat-label">LinkedIn Followers</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">823</span>
+        <div class="hero-stat-label">Page Views (90 days)</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">+31%</span>
+        <div class="hero-stat-label">Traffic Growth</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">22</span>
+        <div class="hero-stat-label">Portfolio Projects</div>
+      </div>
+    </div>
+    <div class="hero-buttons">
+      <a href="#portfolio" class="btn btn-primary">View My Work</a>
+      <a href="#insights" class="btn btn-outline">See Analytics</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>SCROLL</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid fade-in">
+      <div class="about-text">
+        <div class="section-tag">About Me</div>
+        <h3>Community-Focused Communications Professional</h3>
+        <p>
+          I am a communications and marketing professional with hands-on experience managing social media, 
+          graphic design, event planning, and digital content strategy for Burnaby Neighbourhood House (BNH) 
+          — a community-driven nonprofit serving thousands of Burnaby residents.
+        </p>
+        <p>
+          My work spans the full communications lifecycle: from designing eye-catching social media posts 
+          and brochures, to planning community events, managing content calendars, and overseeing BNH's 
+          official website. I also have client experience with XM Xianmu Music Arts Academy and Purpose CPA.
+        </p>
+        <div class="skills-grid">
+          <div class="skill-tag">Social Media Management</div>
+          <div class="skill-tag">Graphic Design (Canva)</div>
+          <div class="skill-tag">Event Planning</div>
+          <div class="skill-tag">Content Strategy</div>
+          <div class="skill-tag">Website Management</div>
+          <div class="skill-tag">Newsletter Writing</div>
+          <div class="skill-tag">Campaign Design</div>
+          <div class="skill-tag">Community Outreach</div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="stat-card">
+          <span class="stat-number">Burnaby NH</span>
+          <div class="stat-label">Primary Client — Nonprofit Community Hub</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">4+</span>
+          <div class="stat-label">Service Categories</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">3</span>
+          <div class="stat-label">Clients Served</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">$3K+</span>
+          <div class="stat-label">Fundraising Raised</div>
+          <div class="stat-change">↑ Doughnation Day 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LINKEDIN INSIGHTS -->
+<section id="insights">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-tag">Social Media Analytics</div>
+      <h2 class="section-title">LinkedIn Performance Insights</h2>
+      <p class="section-desc">Burnaby Neighbourhood House LinkedIn page analytics — Nov 21, 2025 to Feb 18, 2026</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="insights-grid fade-in">
+      <div class="insight-card blue">
+        <div class="insight-icon blue">📊</div>
+        <span class="insight-value">823</span>
+        <div class="insight-label">Total Page Views</div>
+        <div class="insight-change">↑ 31.1% vs prior period</div>
+      </div>
+      <div class="insight-card tan">
+        <div class="insight-icon tan">👥</div>
+        <span class="insight-value">345</span>
+        <div class="insight-label">Unique Visitors</div>
+        <div class="insight-change">↑ 27.3% vs prior period</div>
+      </div>
+      <div class="insight-card green">
+        <div class="insight-icon green">🏠</div>
+        <span class="insight-value">1,357</span>
+        <div class="insight-label">Total Followers</div>
+        <div class="insight-change">↑ Growing community</div>
+      </div>
+    </div>
+
+    <div class="chart-container fade-in">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Visitor Metrics Over Time</div>
+          <div class="chart-subtitle">Nov 21, 2025 — Feb 18, 2026 · Weekly trend data</div>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#0d3b6e;"></div>
+            Page Views
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#4caf50;"></div>
+            Unique Visitors
+          </div>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="visitorChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-grid fade-in">
+      <div class="chart-container">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Monthly Page Views</div>
+            <div class="chart-subtitle">Comparison by month</div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="monthlyChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Traffic Growth Rate</div>
+            <div class="chart-subtitle">Period-over-period comparison</div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="growthChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-tag">Work Samples</div>
+      <h2 class="section-title">Portfolio Gallery</h2>
+      <p class="section-desc">A curated selection of graphic design, event planning, and content strategy work</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="filter-bar fade-in">
+      <button class="filter-btn active" data-filter="all">All Work</button>
+      <button class="filter-btn" data-filter="social">Social Media</button>
+      <button class="filter-btn" data-filter="graphic">Graphic Design</button>
+      <button class="filter-btn" data-filter="event">Event Planning</button>
+      <button class="filter-btn" data-filter="content">Content Strategy</button>
+      <button class="filter-btn" data-filter="promo">Promotional</button>
+    </div>
+
+    <div class="portfolio-grid fade-in" id="portfolioGrid">
+
+      <div class="portfolio-card" data-category="social graphic" data-img="images/page-03.jpg" data-title="Social Media Posts — BNH Campaigns" data-desc="A collection of social media graphics created for Burnaby Neighbourhood House, including 'What's New This Week', LinkedIn launch announcements, and community program promotions.">
+        <img class="card-image" src="images/page-03.jpg" alt="Social Media Posts" />
+        <div class="card-body">
+          <div class="card-category">Social Media · Graphic Design</div>
+          <div class="card-title">BNH Social Media Campaigns</div>
+          <div class="card-desc">Weekly posts, program announcements, and community engagement graphics for Burnaby Neighbourhood House.</div>
+          <div class="card-tags">
+            <span class="card-tag">Instagram</span>
+            <span class="card-tag">LinkedIn</span>
+            <span class="card-tag">Canva</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card" data-category="social graphic" data-img="images/page-04.jpg" data-title="Hiring & Volunteer Posts" data-desc="Professionally designed recruitment posts for various BNH positions including Seniors Activity Supervisor, Family Place Facilitator, and Community Engagement Supervisor, as well as National Volunteer Week 2025 content.">
+        <img class="card-image" src="images/page-04.jpg" alt="Hiring Posts" />
+        <div class="card-body">
+          <div class="card-category">Social Media · Graphic Design</div>
+          <div class="card-title">Hiring &amp; Volunteer Recruitment Posts</div>
+          <div class="card-desc">Eye-catching job postings and National Volunteer Week content designed to attract community talent.</div>
+          <div class="card-tags">
+            <span class="card-tag">Recruitment</span>
+            <span class="card-tag">Volunteer</span>
+            <span class="card-tag">BNH</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card" data-category="graphic" data-img="images/page-05.jpg" data-title="XM Music Arts Academy — Client Work" data-desc="Bilingual (English/Chinese) social media graphics and promotional materials for XM Xianmu Music Arts Academy, including class schedules, student introductions, and seasonal promotions.">
+        <img class="card-image" src="images/page-05.jpg" alt="XM Music Academy" />
+        <div class="card-body">
+          <div class="card-category">Graphic Design · Client Work</div>
+          <div class="card-title">XM Music Arts Academy Graphics</div>
+          <div class="card-desc">Bilingual promotional materials for a Vancouver-based music academy, including class schedules and seasonal campaigns.</div>
+          <div class="card-tags">
+            <span class="card-tag">Bilingual</span>
+            <span class="card-tag">Client Work</span>
+            <span class="card-tag">Education</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card" data-category="graphic social" data-img="images/page-07.jpg" data-title="Doughnation Day Campaign" data-desc="Multi-variation campaign design for the BNH x COBS Bread Doughnation Day fundraiser, which raised $3,000 for BNH programs. Three distinct design variations were created for maximum social media reach.">
+        <img class="card-image" src="images/page-07.jpg" alt="Doughnation Day" />
+        <div class="card-body">
+          <div class="card-category">Fundraising Campaign</div>
+          <div class="card-title">Doughnation Day — BNH × COBS Bread</div>
+          <div class="card-desc">Fundraising campaign that raised $3,000 for BNH programs. Three design variations created for maximum reach.</div>
+          <div class="card-tags">
+            <span class="card-tag">Fundraising</span>
+            <span class="card-tag">$3,000 Raised</span>
+            <span class="card-tag">Partnership</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card" data-category="graphic social" data-img="images/page-09.jpg" data-title="Chocolate Fundraiser Campaign" data-desc="Seasonal fundraising campaign design for BNH's Chocolate Fundraiser (Nov 4 - Dec 2), supporting children's programs at $3/bar. Multiple design variations created for cross-platform promotion.">
+        <img class="card-image" src="images/page-09.jpg" alt="Chocolate Fundraiser" />
+        <div class="card-body">
+          <div class="card-category">Fundraising Campaign</div>
+          <div class="card-title">Chocolate Fundraiser Campaign</div>
+          <div class="card-desc">Seasonal fundraiser supporting children's programs. Multi-variation design for cross-platform social media promotion.</div>
+          <div class="card-tags">
+            <span class="card-tag">Fundraising</span>
+            <span class="card-tag">Children's Programs</span>
+            <span class="card-tag">Seasonal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card" data-category="graphic" data-img="images/page-11.jpg" data-title="QUEST+ Postcard Design" data-desc="Professional postcard design (front and back) for the QUEST+ program supporting older adults who identify with the 2SLGBTQIA+ community. Funded by United Way BC.">
+        <img class="card-image" src="images/page-11.jpg" alt="QUEST+ Postcard" />
+        <div class="card-body">
+          <div class="card-category">Graphic Design · Print</div>
+          <div class="card-title">QUEST+ Program Postcard</div>
+          <div class="card-desc">Print postcard for a 2SLGBTQIA+ seniors support program, funded by United Way BC. Front and back design.</div>
+          <div class="card-tags">
+            <span class="card-tag">Print Design</span>
+            <span class="card-tag">Inclusion</span>
+            <span class="card-tag">United Way</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card" data-category="graphic promo" data-img="images/page-12.jpg" data-title="BNH Trifold Brochure" data-desc="Comprehensive trifold brochure for Burnaby Neighbourhood House featuring programs & services, volunteer opportunities, and membership information. Designed in three colour variations.">
+        <img class="card-image" src="images/page-12.jpg" alt="BNH Brochure" />
+        <div class="card-body">
+          <div class="card-category">Graphic Design · Print</div>
+          <div class="card-title">BNH Trifold Brochure</div>
+          <div class="card-desc">Comprehensive community brochure showcasing BNH programs, volunteer opportunities, and membership. Three variations.</div>
+          <div class="card-tags">
+            <span class="card-tag">Brochure</span>
+            <span class="card-tag">Print</span>
+            <span class="card-tag">Community</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card" data-category="graphic promo" data-img="images/page-13.jpg" data-title="Income Tax Clinic 2025 Brochure" data-desc="Informational brochure for BNH's Income Tax Clinic 2025, covering three BNH locations, eligibility criteria, required documents, and service details for Burnaby residents.">
+        <img class="card-image" src="images/page-13.jpg" alt="Tax Clinic Brochure" />
+        <div class="card-body">
+          <div class="card-category">Graphic Design · Print</div>
+          <div class="card-title">Income Tax Clinic 2025 Brochure</div>
+          <div class="card-desc">Community service brochure for BNH's free income tax clinic across three Burnaby locations.</div>
+          <div class="card-tags">
+            <span class="card-tag">Community Service</span>
+            <span class="card-tag">Brochure</span>
+            <span class="card-tag">2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card" data-category="promo" data-img="images/page-14.jpg" data-title="Promotional Signage — Banners & Boards" data-desc="Large-format promotional signage including a Summer Social hang-up banner displayed at BNH South House and a Welcome sandwich board for Brentwood Neighbourhood House in partnership with MOSAIC.">
+        <img class="card-image" src="images/page-14.jpg" alt="Promotional Signage" />
+        <div class="card-body">
+          <div class="card-category">Promotional Products</div>
+          <div class="card-title">Banners &amp; Sandwich Boards</div>
+          <div class="card-desc">Large-format signage for Summer Social event and Brentwood NH welcome board in partnership with MOSAIC.</div>
+          <div class="card-tags">
+            <span class="card-tag">Large Format</span>
+            <span class="card-tag">Signage</span>
+            <span class="card-tag">Events</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card" data-category="event" data-img="images/page-16.jpg" data-title="Event Invitations" data-desc="Professionally designed event invitations for BNH Volunteer Appreciation Event (May 3, 2025), Antonia Beck's Retirement Party (Oct 24, 2025), and the 2026 Annual General Meeting.">
+        <img class="card-image" src="images/page-16.jpg" alt="Event Invitations" />
+        <div class="card-body">
+          <div class="card-category">Event Planning · Design</div>
+          <div class="card-title">Event Invitations</div>
+          <div class="card-desc">Invitations for Volunteer Appreciation, Retirement Party, and Annual General Meeting events.</div>
+          <div class="card-tags">
+            <span class="card-tag">Event Design</span>
+            <span class="card-tag">Invitations</span>
+            <span class="card-tag">2025–2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card" data-category="content" data-img="images/page-17.jpg" data-title="Social Media Calendar & Website Sitemap" data-desc="Detailed May 2025 social media content calendar with daily posts across all BNH channels, alongside a comprehensive website sitemap for the BNH website redesign project.">
+        <img class="card-image" src="images/page-17.jpg" alt="Content Planning" />
+        <div class="card-body">
+          <div class="card-category">Content Strategy</div>
+          <div class="card-title">Social Media Calendar &amp; Website Sitemap</div>
+          <div class="card-desc">Monthly content calendar for all BNH social channels and a full website sitemap for digital strategy.</div>
+          <div class="card-tags">
+            <span class="card-tag">Content Planning</span>
+            <span class="card-tag">Strategy</span>
+            <span class="card-tag">Web Design</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card" data-category="event" data-img="images/page-18.jpg" data-title="Event Floorplan & Map — Summer Social 2025" data-desc="Detailed event floorplan for Neighbourhood House Week South Event and a comprehensive event map for BNH Summer Social 2025, featuring 19 vendor booths near Metrotown Skytrain.">
+        <img class="card-image" src="images/page-18.jpg" alt="Event Maps" />
+        <div class="card-body">
+          <div class="card-category">Event Planning</div>
+          <div class="card-title">Event Floorplan &amp; Map — Summer Social 2025</div>
+          <div class="card-desc">Venue floorplan and outdoor event map for BNH Summer Social 2025 with 19 community booths.</div>
+          <div class="card-tags">
+            <span class="card-tag">Event Planning</span>
+            <span class="card-tag">Floorplan</span>
+            <span class="card-tag">Community</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card" data-category="event graphic" data-img="images/page-19.jpg" data-title="Event Tickets & Vouchers" data-desc="Ticket designs for Sharing Cultures Community Dinners (China and India themes) and a Gift Wrap Voucher in partnership with Lululemon and Giftwrap Box, plus event planning flowchart.">
+        <img class="card-image" src="images/page-19.jpg" alt="Event Tickets" />
+        <div class="card-body">
+          <div class="card-category">Event Planning · Design</div>
+          <div class="card-title">Event Tickets &amp; Vouchers</div>
+          <div class="card-desc">Sharing Cultures Dinner tickets and Gift Wrap Voucher (BNH × Lululemon × Giftwrap Box).</div>
+          <div class="card-tags">
+            <span class="card-tag">Tickets</span>
+            <span class="card-tag">Partnership</span>
+            <span class="card-tag">Cultural Events</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card" data-category="promo event" data-img="images/page-20.jpg" data-title="Event Promotional Products" data-desc="Branded promotional merchandise including volunteer lanyards, lantern pens, note pads, and a custom BNH table cover for community events and outreach activities.">
+        <img class="card-image" src="images/page-20.jpg" alt="Promotional Products" />
+        <div class="card-body">
+          <div class="card-category">Promotional Products</div>
+          <div class="card-title">Event Branded Merchandise</div>
+          <div class="card-desc">Volunteer lanyards, lantern pens, note pads, and branded table cover for BNH events.</div>
+          <div class="card-tags">
+            <span class="card-tag">Merchandise</span>
+            <span class="card-tag">Branding</span>
+            <span class="card-tag">Events</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightboxClose">✕ Close</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <div class="lightbox-nav">
+      <button id="lightboxPrev">← Previous</button>
+      <button id="lightboxNext">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-tag">Results & Outcomes</div>
+      <h2 class="section-title">Community Impact</h2>
+      <p class="section-desc">Measurable results from communications and marketing work at Burnaby Neighbourhood House</p>
+      <div class="divider"></div>
+    </div>
+    <div class="impact-grid fade-in">
+      <div class="impact-card">
+        <div class="impact-icon">📈</div>
+        <span class="impact-number">+31.1%</span>
+        <div class="impact-label">LinkedIn Page View Growth in 90 days</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">👁️</div>
+        <span class="impact-number">+27.3%</span>
+        <div class="impact-label">Unique Visitor Growth on LinkedIn</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">💰</div>
+        <span class="impact-number">$3,000</span>
+        <div class="impact-label">Raised via Doughnation Day Fundraiser</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">🎪</div>
+        <span class="impact-number">19</span>
+        <div class="impact-label">Community Booths at Summer Social 2025</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">🎨</div>
+        <span class="impact-number">50+</span>
+        <div class="impact-label">Graphic Design Assets Created</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon">📅</div>
+        <span class="impact-number">12+</span>
+        <div class="impact-label">Events Planned &amp; Supported</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-tag">Project History</div>
+      <h2 class="section-title">Key Milestones</h2>
+      <p class="section-desc">A chronological view of major projects and campaigns</p>
+      <div class="divider"></div>
+    </div>
+    <div class="timeline fade-in">
+
+      <div class="timeline-item">
+        <div class="timeline-dot">🎪</div>
+        <div class="timeline-content">
+          <div class="timeline-date">Aug 2023</div>
+          <div class="timeline-title">Back to School 50/50 Raffle</div>
+          <div class="timeline-desc">Designed promotional materials for BNH's Back to School 50/50 Raffle fundraiser (Sept 14, 2023).</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">🍫</div>
+        <div class="timeline-content">
+          <div class="timeline-date">Nov–Dec 2023</div>
+          <div class="timeline-title">Chocolate Fundraiser Campaign</div>
+          <div class="timeline-desc">Multi-variation campaign design for seasonal chocolate fundraiser supporting BNH children's programs.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">🎁</div>
+        <div class="timeline-content">
+          <div class="timeline-date">Dec 2023</div>
+          <div class="timeline-title">Gift Wrap Voucher — BNH × Lululemon</div>
+          <div class="timeline-desc">Designed gift wrap voucher for holiday partnership with Lululemon and Giftwrap Box at Metrotown.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">🍩</div>
+        <div class="timeline-content">
+          <div class="timeline-date">Apr 2024</div>
+          <div class="timeline-title">Doughnation Day — $3,000 Raised</div>
+          <div class="timeline-desc">Led campaign design for BNH × COBS Bread Doughnation Day, successfully raising $3,000 for community programs.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">🌐</div>
+        <div class="timeline-content">
+          <div class="timeline-date">2024</div>
+          <div class="timeline-title">LinkedIn Page Launch</div>
+          <div class="timeline-desc">Launched and managed BNH's LinkedIn presence, growing to 1,357 followers with consistent weekly content.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">🎉</div>
+        <div class="timeline-content">
+          <div class="timeline-date">May 2025</div>
+          <div class="timeline-title">Volunteer Appreciation Event</div>
+          <div class="timeline-desc">Planned and designed materials for BNH Volunteer Appreciation Event at Burnaby Village Museum.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">☀️</div>
+        <div class="timeline-content">
+          <div class="timeline-date">Summer 2025</div>
+          <div class="timeline-title">BNH Summer Social 2025</div>
+          <div class="timeline-desc">Designed event map, hang-up banner, and promotional materials for the annual Summer Social with 19 community booths near Metrotown.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">📊</div>
+        <div class="timeline-content">
+          <div class="timeline-date">Nov 2025 – Feb 2026</div>
+          <div class="timeline-title">LinkedIn Growth: +31% Page Views</div>
+          <div class="timeline-desc">Achieved 31.1% growth in page views and 27.3% growth in unique visitors through consistent, strategic content posting on LinkedIn.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">Let's Connect</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-grid fade-in">
+      <div class="contact-info">
+        <h3>Ready to collaborate?</h3>
+        <p>
+          I am passionate about using design and communications to build stronger communities. 
+          Whether you need social media management, graphic design, event planning, or content strategy, 
+          I would love to hear about your project.
+        </p>
+        <div class="contact-items">
+          <a href="mailto:yuhanfu713@gmail.com" class="contact-item">
+            <div class="contact-item-icon">✉</div>
+            yuhanfu713@gmail.com
+          </a>
+          <a href="tel:7786807227" class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            778-680-7227
+          </a>
+          <a href="https://burnabynh.ca" target="_blank" class="contact-item">
+            <div class="contact-item-icon">🌐</div>
+            burnabynh.ca — Current Website
+          </a>
+          <a href="https://drive.google.com/file/d/1Y3ilaiHyyosbduJZIC_kSzY-6M4Ge29u/view" target="_blank" class="contact-item">
+            <div class="contact-item-icon">📄</div>
+            Download Full PDF Portfolio
+          </a>
+        </div>
+      </div>
+      <div class="pdf-preview">
+        <img src="images/page-01.jpg" alt="Portfolio Cover" />
+        <p>View the complete 22-page portfolio for the full scope of work including all project details and design samples.</p>
+        <a href="https://drive.google.com/file/d/1Y3ilaiHyyosbduJZIC_kSzY-6M4Ge29u/view" target="_blank" class="btn btn-primary" style="display:inline-flex; justify-content:center; width:100%;">
+          View Full PDF Portfolio
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <strong>Carina Fu</strong> — Communications &amp; Marketing Professional · Burnaby, BC</p>
+  <p style="margin-top:0.5rem;">Burnaby Neighbourhood House · burnabynh.ca</p>
+</footer>
+
+<script>
+// ===== CHART.JS VISUALIZATIONS =====
+const chartDefaults = {
+  font: { family: 'Inter', size: 12 },
+  color: '#4b5563'
+};
+Chart.defaults.font = chartDefaults.font;
+Chart.defaults.color = chartDefaults.color;
+
+// Visitor Trend Chart (approximated from screenshot data)
+const visitorCtx = document.getElementById('visitorChart').getContext('2d');
+const labels = [
+  'Nov 21','Nov 28','Dec 5','Dec 12','Dec 19','Dec 26',
+  'Jan 2','Jan 9','Jan 16','Jan 23','Jan 30','Feb 6','Feb 13'
+];
+const pageViews = [8, 12, 28, 15, 10, 6, 9, 14, 18, 22, 30, 42, 12];
+const uniqueVisitors = [4, 6, 14, 8, 5, 3, 5, 8, 10, 12, 16, 22, 8];
+
+new Chart(visitorCtx, {
+  type: 'line',
+  data: {
+    labels,
+    datasets: [
+      {
+        label: 'Page Views',
+        data: pageViews,
+        borderColor: '#0d3b6e',
+        backgroundColor: 'rgba(13,59,110,0.08)',
+        borderWidth: 2.5,
+        pointRadius: 4,
+        pointBackgroundColor: '#0d3b6e',
+        tension: 0.4,
+        fill: true
+      },
+      {
+        label: 'Unique Visitors',
+        data: uniqueVisitors,
+        borderColor: '#4caf50',
+        backgroundColor: 'rgba(76,175,80,0.06)',
+        borderWidth: 2.5,
+        borderDash: [6, 3],
+        pointRadius: 4,
+        pointBackgroundColor: '#4caf50',
+        tension: 0.4,
+        fill: true
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: 'rgba(13,59,110,0.9)',
+        padding: 12,
+        cornerRadius: 8,
+        titleFont: { weight: 'bold' }
+      }
+    },
+    scales: {
+      x: {
+        grid: { color: 'rgba(0,0,0,0.05)' },
+        ticks: { maxRotation: 45 }
+      },
+      y: {
+        grid: { color: 'rgba(0,0,0,0.05)' },
+        beginAtZero: true,
+        ticks: { stepSize: 10 }
+      }
+    }
+  }
+});
+
+// Monthly Chart
+const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+new Chart(monthlyCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Nov 2025', 'Dec 2025', 'Jan 2026', 'Feb 2026'],
+    datasets: [{
+      label: 'Page Views',
+      data: [120, 180, 310, 213],
+      backgroundColor: ['rgba(13,59,110,0.7)', 'rgba(13,59,110,0.8)', 'rgba(13,59,110,0.9)', 'rgba(13,59,110,0.6)'],
+      borderRadius: 8,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: 'rgba(13,59,110,0.9)',
+        padding: 12,
+        cornerRadius: 8
+      }
+    },
+    scales: {
+      x: { grid: { display: false } },
+      y: { grid: { color: 'rgba(0,0,0,0.05)' }, beginAtZero: true }
+    }
+  }
+});
+
+// Growth Chart
+const growthCtx = document.getElementById('growthChart').getContext('2d');
+new Chart(growthCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['Page Views Growth', 'Unique Visitor Growth', 'Baseline'],
+    datasets: [{
+      data: [31.1, 27.3, 41.6],
+      backgroundColor: ['#0d3b6e', '#4caf50', '#e5e7eb'],
+      borderWidth: 0,
+      hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '65%',
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: { padding: 16, usePointStyle: true, pointStyle: 'circle' }
+      },
+      tooltip: {
+        backgroundColor: 'rgba(13,59,110,0.9)',
+        padding: 12,
+        cornerRadius: 8,
+        callbacks: {
+          label: (ctx) => ` ${ctx.label}: ${ctx.parsed}%`
+        }
+      }
+    }
+  }
+});
+
+// ===== PORTFOLIO FILTER =====
+const filterBtns = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.portfolio-card');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    cards.forEach(card => {
+      const cats = card.dataset.category || '';
+      if (filter === 'all' || cats.includes(filter)) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  });
+});
+
+// ===== LIGHTBOX =====
+let currentCardIndex = 0;
+const visibleCards = () => Array.from(cards).filter(c => !c.classList.contains('hidden'));
+
+cards.forEach((card, i) => {
+  card.addEventListener('click', () => {
+    const vis = visibleCards();
+    currentCardIndex = vis.indexOf(card);
+    openLightbox(card);
+  });
+});
+
+function openLightbox(card) {
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lightboxImg').src = card.dataset.img;
+  document.getElementById('lightboxCaption').textContent = card.dataset.title + ' — ' + card.dataset.desc;
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+document.getElementById('lightboxClose').addEventListener('click', () => {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+});
+
+document.getElementById('lightbox').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('lightbox')) {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+
+document.getElementById('lightboxNext').addEventListener('click', () => {
+  const vis = visibleCards();
+  currentCardIndex = (currentCardIndex + 1) % vis.length;
+  openLightbox(vis[currentCardIndex]);
+});
+
+document.getElementById('lightboxPrev').addEventListener('click', () => {
+  const vis = visibleCards();
+  currentCardIndex = (currentCardIndex - 1 + vis.length) % vis.length;
+  openLightbox(vis[currentCardIndex]);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('lightbox').classList.contains('open')) {
+    if (e.key === 'Escape') {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    if (e.key === 'ArrowRight') document.getElementById('lightboxNext').click();
+    if (e.key === 'ArrowLeft') document.getElementById('lightboxPrev').click();
+  }
+});
+
+// ===== SCROLL ANIMATIONS =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ===== COUNTER ANIMATION =====
+function animateCounter(el, target, suffix = '') {
+  let current = 0;
+  const step = target / 60;
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) {
+      el.textContent = target.toLocaleString() + suffix;
+      clearInterval(timer);
+    } else {
+      el.textContent = Math.floor(current).toLocaleString() + suffix;
+    }
+  }, 16);
+}
+</script>
+</body>
+</html>
